@@ -1,0 +1,292 @@
+body{
+margin:0;
+background:radial-gradient(circle,#1a0000,#000);
+font-family:Georgia,serif;
+color:white;
+overflow:hidden;
+}
+
+.escena{
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+position:relative;
+}
+
+/* ROSA */
+.rosa{
+position:relative;
+width:min(70vw,320px);
+height:min(70vw,320px);
+cursor:pointer;
+animation:flotar 5s infinite ease-in-out;
+z-index:10;
+}
+
+@keyframes flotar{
+0%,100%{transform:rotate(-3deg)}
+50%{transform:rotate(3deg)}
+}
+
+/* PÉTALOS */
+.petalo{
+position:absolute;
+width:42%;
+height:60%;
+left:29%;
+top:20%;
+transform-origin:bottom center;
+border-radius:80% 80% 70% 70%;
+
+/* Más profundidad */
+background:
+radial-gradient(circle at 30% 30%, #ffc1d0 0%, #ff2a54 35%, #a0002a 75%, #4a0012 100%);
+
+box-shadow:
+inset -8px -10px 25px rgba(0,0,0,.6),
+inset 5px 5px 15px rgba(255,255,255,.15),
+0 15px 25px rgba(0,0,0,.6);
+
+transition:1.4s cubic-bezier(.2,.8,.2,1);
+}
+
+.p1{transform:rotateY(0deg)}
+.p2{transform:rotateY(10deg)}
+.p3{transform:rotateY(20deg)}
+.p4{transform:rotateY(30deg)}
+.p5{transform:rotateY(40deg)}
+.p6{transform:rotateY(50deg)}
+.p7{transform:rotateY(60deg)}
+.p8{transform:rotateY(70deg)}
+.p9{transform:rotateY(80deg)}
+.p10{transform:rotateY(90deg)}
+
+/* TALLO FIJO (NO CRECE) */
+.tallo{
+position:relative;
+width:16px;
+height:140px;
+margin-top:-30px;
+border-radius:30px;
+
+background:
+linear-gradient(to right,
+#013d01,
+#2aff2a 30%,
+#0a6b0a 60%,
+#012a01);
+
+box-shadow:
+inset -3px 0 8px rgba(0,0,0,.6),
+inset 2px 0 5px rgba(255,255,255,.1);
+
+z-index:5;
+}
+
+.tallo::before,
+.tallo::after{
+content:"";
+position:absolute;
+width:50px;
+height:30px;
+background:linear-gradient(#1aff1a,#014d01);
+border-radius:50% 0 50% 0;
+}
+
+.tallo::before{
+left:-45px;
+top:40px;
+transform:rotate(-30deg);
+}
+
+.tallo::after{
+right:-45px;
+top:70px;
+transform:rotate(30deg);
+}
+.rosa{
+filter:drop-shadow(0 25px 35px rgba(0,0,0,.6));
+}
+
+
+/* ❤️ CORAZÓN */
+.corazon{
+position:absolute;
+top:42%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+width:220px;
+height:190px;
+transition:1s;
+z-index:100;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+/* Forma del corazón */
+.corazon::before,
+.corazon::after{
+content:"";
+position:absolute;
+width:110px;
+height:170px;
+background:linear-gradient(#ff2a54,#990026);
+border-radius:110px 110px 0 0;
+}
+
+.corazon::before{
+left:110px;
+transform:rotate(-45deg);
+transform-origin:bottom left;
+}
+
+.corazon::after{
+left:0;
+transform:rotate(45deg);
+transform-origin:bottom right;
+}
+
+
+.corazon.mostrar{
+animation:latido 1.5s ease-in-out infinite;
+transform:translate(-50%,-50%) scale(1);
+}
+
+@keyframes latido{
+0%,100%{
+transform:translate(-50%,-50%) scale(1);
+}
+50%{
+transform:translate(-50%,-50%) scale(1.05);
+}
+}
+
+
+
+.pregunta{
+width:80%;
+text-align:center;
+font-size:17px;
+line-height:1.2em;
+z-index:2;
+}
+
+
+.botones{
+margin-top:10px;
+text-align:center;
+z-index:2;
+}
+
+button{
+border:none;
+padding:8px 18px;
+margin:5px;
+border-radius:20px;
+font-size:15px;
+cursor:pointer;
+}
+
+.si{
+background:#ff4d6d;
+color:white;
+}
+
+.no{
+background:#333;
+color:white;
+}
+
+
+.carta{
+margin-top:30px;
+width:85%;
+max-width:600px;
+padding:25px;
+background:rgba(0,0,0,.5);
+border-radius:20px;
+backdrop-filter:blur(12px);
+text-align:center;
+font-size:clamp(18px,3vw,26px);
+box-shadow:0 0 40px rgba(255,0,60,.4);
+z-index:2;
+}
+
+.oculto{
+opacity:0;
+pointer-events:none;
+}
+
+@media (max-width:600px){
+
+.corazon{
+width:180px;
+height:150px;
+}
+
+
+.corazon::before,
+.corazon::after{
+width:90px;
+height:130px;
+}
+
+.corazon::before{
+left:90px;
+}
+
+.pregunta{
+font-size:14px;
+}
+
+button{
+font-size:13px;
+padding:7px 14px;
+}
+
+.carta{
+font-size:18px;
+padding:20px;
+}
+}
+
+
+.lluvia{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:0;
+pointer-events:none;
+}
+
+.corazon-fondo{
+position:absolute;
+top:-50px;
+font-size:20px;
+color:rgba(255,0,60,0.15);
+animation:caer linear infinite;
+filter:blur(4px);
+}
+
+
+@keyframes caer{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+10%{
+opacity:1;
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+

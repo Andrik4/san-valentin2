@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a0000">
+<title>Brendi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="escena">
+
+    <!-- Lluvia de corazones -->
+    <div class="lluvia"></div>
+
+    <!-- Rosa -->
+    <div class="rosa" onclick="quitarPetalo()">
+
+        <div class="petalo p1"></div>
+        <div class="petalo p2"></div>
+        <div class="petalo p3"></div>
+        <div class="petalo p4"></div>
+        <div class="petalo p5"></div>
+        <div class="petalo p6"></div>
+        <div class="petalo p7"></div>
+        <div class="petalo p8"></div>
+        <div class="petalo p9"></div>
+        <div class="petalo p10"></div>
+
+    </div>
+
+    <!-- Tallo -->
+    <div class="tallo"></div>
+
+    <!-- Corazón -->
+    <div class="corazon oculto" id="corazon">
+
+        <div class="pregunta" id="pregunta">
+            ¿Quieres ser mi San Valentín<br>mi ñeñe Brendi? ❤️
+        </div>
+
+        <div class="botones">
+            <button class="si" onclick="respuestaSi()">Sí 💖</button>
+            <button class="no" id="noBtn"
+                ontouchstart="moverNo()"
+                onmouseover="moverNo()">No </button>
+        </div>
+
+    </div>
+
+    <!-- Carta -->
+    <div class="carta">
+        <div id="texto"></div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
